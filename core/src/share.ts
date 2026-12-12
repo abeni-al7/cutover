@@ -1,38 +1,40 @@
-// A plan packed into the part of a link after the #: deflated, then base64url. Browsers never send that part to a server.
+// A shared link carries the inputs in the URL fragment, compressed. Browsers never send the
+// fragment to a server, so the plan goes only to whoever opens the link.
 
-export const LINK_LIMIT = 8000
-const UNPACKED_LIMIT = 400_000
+export interface Shared {
+  text: string
+}
 
-async function pipe(bytes: Uint8Array, stream: CompressionStream | DecompressionStream, limit = Infinity): Promise<Uint8Array> {
-  const reader = new Blob([bytes as BlobPart]).stream().pipeThrough(stream).getReader()
-  const parts: Uint8Array[] = []
-  let size = 0
-  for (;;) {
-    const { done, value } = await reader.read()
-    if (done) break
-    size += value.length
-    if (size > limit) throw new Error('The link unpacks to more than a plan should be.')
-    parts.push(value)
+export const SHARE_LIMIT = 8_000
+
+const b64url = (bytes: Uint8Array) => {
+  let s = ''
+  for (const b of bytes) s += String.fromCharCode(b)
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
+const unb64url = (s: string) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))
+
+async function pipe(bytes: Uint8Array, stream: CompressionStream | DecompressionStream): Promise<Uint8Array> {
+  return new Uint8Array(await new Response(new Blob([bytes as BlobPart]).stream().pipeThrough(stream)).arrayBuffer())
+}
+
+export async function toFragment(inputs: Shared): Promise<string> {
+  const packed = b64url(await pipe(new TextEncoder().encode(JSON.stringify(inputs)), new CompressionStream('deflate-raw')))
+  if (packed.length > SHARE_LIMIT) throw new Error(`This makes a link of ${packed.length} characters; links stop at ${SHARE_LIMIT}. Keep only the records the change involves.`)
+  return `t=${packed}`
+}
+
+export async function fromFragment(hash: string): Promise<Shared | null> {
+  const m = /^#?t=([A-Za-z0-9_-]+)$/.exec(hash)
+  if (!m) return null
+  try {
+    const bytes = await pipe(unb64url(m[1]!), new DecompressionStream('deflate-raw'))
+    if (bytes.length > 400_000) return null
+    const v = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
+    const str = (x: unknown) => typeof x === 'string'
+    if (!v || !str(v.text)) return null
+    return { text: v.text }
+  } catch {
+    return null
   }
-  const out = new Uint8Array(size)
-  let i = 0
-  for (const p of parts) out.set(p, (i += p.length) - p.length)
-  return out
-}
-
-const toB64 = (b: Uint8Array) => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
-const fromB64 = (s: string) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))
-
-export async function pack(text: string): Promise<string> {
-  const packed = toB64(await pipe(new TextEncoder().encode(JSON.stringify({ text })), new CompressionStream('deflate-raw')))
-  if (packed.length > LINK_LIMIT) throw new Error(`The plan is too large for a link (${packed.length} characters, limit ${LINK_LIMIT}).`)
-  return packed
-}
-
-export async function unpack(packed: string): Promise<string> {
-  if (packed.length > LINK_LIMIT || !/^[A-Za-z0-9_-]+$/.test(packed)) throw new Error('This link is not a Cutover plan.')
-  const raw = await pipe(fromB64(packed), new DecompressionStream('deflate-raw'), UNPACKED_LIMIT)
-  const data = JSON.parse(new TextDecoder().decode(raw)) as unknown
-  if (!data || typeof data !== 'object' || typeof (data as { text?: unknown }).text !== 'string') throw new Error('This link is not a Cutover plan.')
-  return (data as { text: string }).text
 }

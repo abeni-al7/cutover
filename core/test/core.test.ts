@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EXAMPLES, analyze, fqdn, pack, readZone, seconds, unpack, wildcardCovers } from '../src/index.ts'
+import { EXAMPLES, analyze, fqdn, fromFragment, readZone, seconds, toFragment, wildcardCovers } from '../src/index.ts'
 
 const ex = (id: string) => EXAMPLES.find((e) => e.id === id)!.text
 const H = 3600_000
@@ -92,7 +92,7 @@ describe('the timeline', () => {
 describe('share links', () => {
   it('round-trips a plan and refuses other data', async () => {
     const text = ex('api')
-    expect(await unpack(await pack(text))).toBe(text)
-    await expect(unpack('not a link!')).rejects.toThrow(/not a Cutover plan/)
+    expect(await fromFragment('#' + (await toFragment({ text })))).toEqual({ text })
+    expect(await fromFragment('#t=not-a-plan')).toBeNull()
   })
 })

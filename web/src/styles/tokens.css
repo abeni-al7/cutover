@@ -1,0 +1,42 @@
+:root {
+  /* The transmitter engineering log: grey-green log sheets, ink rules. */
+  --ground: #e6ebe8;
+  --sheet: #fafbfa;
+  --sheet-2: #eff3f1;
+  --paper: #ffffff;
+  --chart: #eef2f0;
+  --rule: #c2cbc7;
+  --rule-2: #dfe5e2;
+
+  --ink: #1d2a2c;
+  --ink-2: #435254;
+  --ink-3: #5a6a6c;
+
+  /* The header band. */
+  --shell: #1d2a2c;
+  --shell-2: #2f3f42;
+  --shell-tint: #e3e9e7;
+  --on-shell: #eef2f0;
+  --on-shell-2: #b5c2c0;
+
+  /* The two transmitters, only for their rails and keys. */
+  --old: #94560f;
+  --new: #1f6680;
+
+  /* Dead air: the old server is gone while cached answers still point at it. Only that. */
+  --red: #b8291e;
+  --red-ink: #9c2218;
+  --red-on-ink: #ffb3ae;
+
+  --sans: 'Schibsted Grotesk', system-ui, sans-serif;
+  --mono: 'Martian Mono', ui-monospace, monospace;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

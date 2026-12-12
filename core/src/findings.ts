@@ -19,7 +19,8 @@ export const fmt = (s: number): string => {
   if (s < 60) return `${s} s`
   if (s < 3600) return `${Math.round(s / 60)} min`
   if (s < 86400) return `${+(s / 3600).toFixed(1)} h`
-  return `${+(s / 86400).toFixed(1)} days`
+  const d = +(s / 86400).toFixed(1)
+  return `${d} ${d === 1 ? 'day' : 'days'}`
 }
 
 export const at = (t: number): string => new Date(t).toISOString().replace('T', ' ').slice(0, 16) + ' UTC'
