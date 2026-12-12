@@ -1,13 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Report } from '@cutover/core'
-import { chart, local, offsetLabel, place, utc, type Chart } from '../lib/view.ts'
+import { chart, local, offsetLabel, place, utc, type Chart, type Segment } from '../lib/view.ts'
 
-const LABEL = 164
 const RAIL = 10
-const ROW = 64
-const TOP = 76
-
-const MARK_WORD = { lower: 'TTLs lowered', switch: 'Switch', drain: 'Last old answer', off: 'Old server off' } as const
+const TOP = 94
+const MARK_ROW = 18
 
 function useWidth(): [React.RefObject<HTMLDivElement | null>, number] {
   const ref = useRef<HTMLDivElement>(null)
@@ -15,7 +12,10 @@ function useWidth(): [React.RefObject<HTMLDivElement | null>, number] {
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const fit = () => setW(Math.max(560, el.clientWidth))
+    const fit = () => {
+      const cs = getComputedStyle(el)
+      setW(Math.max(560, Math.floor(el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight))))
+    }
     fit()
     const ro = new ResizeObserver(fit)
     ro.observe(el)
@@ -27,10 +27,28 @@ function useWidth(): [React.RefObject<HTMLDivElement | null>, number] {
 export function SimulcastChart({ report }: { report: Report }) {
   const [box, width] = useWidth()
   const c: Chart = chart(report)
+  // On a phone the name sits on its own line above the rails, so the rails get the width.
+  const narrow = width < 600
+  const LABEL = narrow ? 40 : 164
+  const ROW = narrow ? 80 : 64
+  const NAME = narrow ? 18 : 0
   const span = width - LABEL - 24
   const x = (t: number) => LABEL + place(c, t) * span
   const height = TOP + c.rails.length * ROW + 8
-  const dead = c.rails.some((r) => r.segments.some((s) => s.kind === 'dead'))
+  const kinds = new Set(c.rails.flatMap((r) => r.segments.map((s) => s.kind)))
+  const dead = kinds.has('dead')
+  const [scrolls, setScrolls] = useState(false)
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const over = el.scrollWidth > el.clientWidth + 1
+    // When the chart is wider than its box, open it at the switch, where the changeover happens.
+    if (over && el.scrollLeft === 0) el.scrollLeft = Math.max(0, x(c.switchAt) - el.clientWidth * 0.3)
+    setScrolls(over)
+  })
+  const ticks = thin(c.ticks, (t) => x(c.switchAt + t * 1000))
+  const anchorOf = (mx: number) => (mx > LABEL + span - 90 ? 'end' : mx < LABEL + 60 ? 'start' : 'middle')
+  const rows = markRows(c.marks.map((m) => ({ x: x(m.at), w: m.label.length * 7.5 + 10, anchor: anchorOf(x(m.at)) })))
 
   return (
     <section className="panel" id="chart" aria-labelledby="chart-h">
@@ -57,42 +75,55 @@ export function SimulcastChart({ report }: { report: Report }) {
           </defs>
 
           <line className="scale" x1={LABEL} x2={LABEL + span} y1={TOP - 22} y2={TOP - 22} />
-          {thin(c.ticks, (t) => x(c.switchAt + t * 1000)).map((t) => {
+          {ticks.map((t) => {
             const tx = x(c.switchAt + t * 1000)
             return (
               <g key={t}>
                 <line className={t === 0 ? 'tick is-zero' : 'tick'} x1={tx} x2={tx} y1={TOP - 28} y2={TOP - 16} />
-                <text className="tick-label" x={tx} y={TOP - 4} textAnchor="middle">
-                  {offsetLabel(t)}
-                </text>
+                {t !== 0 && (
+                  <text className="tick-label" x={tx} y={TOP - 4} textAnchor="middle">
+                    {offsetLabel(t)}
+                  </text>
+                )}
               </g>
             )
           })}
 
           {c.marks.map((m, i) => {
             const mx = x(m.at)
-            const row = m.kind === 'switch' || m.kind === 'off' ? 1 : 0
-            const anchor = mx > LABEL + span - 90 ? 'end' : mx < LABEL + 60 ? 'start' : 'middle'
+            const row = rows[i]!
+            const anchor = anchorOf(mx)
             return (
               <g key={i} className={`mark is-${m.kind}${m.late ? ' is-late' : ''}`}>
-                <line x1={mx} x2={mx} y1={12 + row * 18} y2={height - 4} />
-                <text x={mx} y={10 + row * 18} textAnchor={anchor}>
-                  {MARK_WORD[m.kind]}
+                {/* The line stops above the tick labels and starts again below them. */}
+                <line x1={mx} x2={mx} y1={14 + row * MARK_ROW} y2={TOP - 30} />
+                <line x1={mx} x2={mx} y1={TOP - 14} y2={height - 4} />
+                <text x={mx} y={10 + row * MARK_ROW} textAnchor={anchor}>
+                  {m.label}
                 </text>
               </g>
             )
           })}
 
           {c.rails.map((r, i) => {
-            const y = TOP + 8 + i * ROW
+            const top = TOP + 8 + i * ROW
+            const y = top + NAME
             return (
               <g key={i}>
-                <text className="rail-name" x={0} y={y + 14}>
-                  {r.name.length > 16 ? r.name.slice(0, 15) + '…' : r.name}
-                </text>
-                <text className="rail-type" x={0} y={y + 32}>
-                  {r.type}, old {fmtShort(r.cachedTtl)}
-                </text>
+                {narrow ? (
+                  <text className="rail-name" x={0} y={top + 12}>
+                    {r.name} <tspan className="rail-type">{r.type}, old {fmtShort(r.cachedTtl)}</tspan>
+                  </text>
+                ) : (
+                  <>
+                    <text className="rail-name" x={0} y={y + 14}>
+                      {r.name.length > 16 ? r.name.slice(0, 15) + '…' : r.name}
+                    </text>
+                    <text className="rail-type" x={0} y={y + 32}>
+                      {r.type}, old {fmtShort(r.cachedTtl)}
+                    </text>
+                  </>
+                )}
                 <text className="rail-key" x={LABEL - 8} y={y + 14} textAnchor="end">
                   {r.source === 'negative' ? 'none' : 'old'}
                 </text>
@@ -112,42 +143,49 @@ export function SimulcastChart({ report }: { report: Report }) {
         </svg>
       </div>
       <ul className="legend">
-        <li>
-          <span className="key is-old" aria-hidden="true" /> Old server answers
-        </li>
-        <li>
-          <span className="key is-simulcast" aria-hidden="true" /> Cached old answers still arrive
-        </li>
-        <li>
-          <span className="key is-margin" aria-hidden="true" /> Margin kept running
-        </li>
-        <li>
-          <span className="key is-new" aria-hidden="true" /> New server answers
-        </li>
-        {dead && (
-          <li className="is-dead">
-            <span className="key is-dead" aria-hidden="true" /> Dead air: old server off, answers still point at it
+        {LEGEND.filter(([k]) => kinds.has(k)).map(([k, words]) => (
+          <li key={k} className={k === 'dead' ? 'is-dead' : ''}>
+            <span className={`key is-${k}`} aria-hidden="true" /> {words}
           </li>
-        )}
-        {c.rails.some((r) => r.source === 'negative') && (
-          <li>
-            <span className="key is-missing" aria-hidden="true" /> “No such name” still cached
-          </li>
-        )}
+        ))}
       </ul>
       <p className="chart-note mono">
-        Switch {utc(c.switchAt)} · your time {local(c.switchAt)}
+        Switch {utc(c.switchAt)}, your time {local(c.switchAt)}
       </p>
+      {scrolls && <p className="chart-note">Scroll the chart sideways for the whole changeover.</p>}
     </section>
   )
 }
 
-/** Keep ticks at least 52px apart, always keeping the switch. */
+const LEGEND: [Segment['kind'], string][] = [
+  ['old', 'Old server answers'],
+  ['simulcast', 'Cached old answers still arrive'],
+  ['margin', 'Margin kept running'],
+  ['dead', 'Dead air: old server off, answers still point at it'],
+  ['missing', '“No such name” still cached'],
+  ['new', 'New server answers'],
+]
+
+/** Keep tick labels from touching, measured by their text, always keeping the switch. */
 function thin(ticks: number[], at: (t: number) => number): number[] {
   const kept: number[] = []
+  const half = (t: number) => (offsetLabel(t).length * 7 + 12) / 2
   const order = [0, ...ticks.filter((t) => t !== 0).sort((a, b) => Math.abs(a) - Math.abs(b))]
-  for (const t of order) if (ticks.includes(t) && kept.every((k) => Math.abs(at(k) - at(t)) >= 52)) kept.push(t)
+  for (const t of order) if (ticks.includes(t) && kept.every((k) => Math.abs(at(k) - at(t)) >= half(k) + half(t))) kept.push(t)
   return kept.sort((a, b) => a - b)
+}
+
+/** Put each marker label on the first of three rows where it does not overlap another. */
+function markRows(labels: { x: number; w: number; anchor: string }[]): number[] {
+  const taken: { from: number; to: number }[][] = [[], [], []]
+  return labels.map(({ x, w, anchor }) => {
+    const from = anchor === 'end' ? x - w : anchor === 'start' ? x : x - w / 2
+    const to = from + w
+    const row = taken.findIndex((r) => r.every((o) => to < o.from || from > o.to))
+    const r = row < 0 ? 2 : row
+    taken[r]!.push({ from, to })
+    return r
+  })
 }
 
 function fmtShort(s: number): string {

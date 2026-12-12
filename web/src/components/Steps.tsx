@@ -20,9 +20,9 @@ export function Steps({ report }: { report: Report }) {
           const late = s.deadline !== undefined && s.at > s.deadline
           const early = s.earliest !== undefined && s.at < s.earliest
           return (
-            <li key={i} className={`step${late || early ? ' is-wrong' : ''}`}>
+            <li key={i} className={`step${late ? ' is-wrong' : ''}${early ? ' is-wrong is-dead' : ''}`}>
               <span className="step-time mono">{utc(s.at)}</span>
-              <span className="step-local">{local(s.at)}</span>
+              <span className="step-local mono">{local(s.at)}</span>
               <span className="step-what">
                 <strong>{s.label}</strong>
                 <span>{NOTE[s.kind]}</span>

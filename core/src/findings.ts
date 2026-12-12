@@ -5,6 +5,7 @@ import { negativeTtl, type ChangeResult, type Plan } from './plan.ts'
 export type Level = 'stale' | 'risk' | 'note'
 
 export interface Finding {
+  id: 'no-lower' | 'late-lower' | 'negative' | 'wildcard' | 'cname-type' | 'follower' | 'floor' | 'off-early'
   level: Level
   title: string
   detail: string
@@ -38,6 +39,7 @@ export function findings(plan: Plan, results: ChangeResult[]): Finding[] {
       const deadline = plan.switchAt - oldTtl * 1000
       if (plan.lowerAt === null)
         out.push({
+          id: 'no-lower',
           level: 'stale',
           title: `${short(change.name, plan)} keeps its ${fmt(oldTtl)} TTL through the switch`,
           detail: `Resolvers that looked it up just before ${at(plan.switchAt)} keep the old answer until ${at(r.drainEnd)}.`,
@@ -46,6 +48,7 @@ export function findings(plan: Plan, results: ChangeResult[]): Finding[] {
         })
       else if (plan.lowerAt > deadline)
         out.push({
+          id: 'late-lower',
           level: 'stale',
           title: `TTL lowered too late for ${short(change.name, plan)}`,
           detail: `Its TTL was ${fmt(oldTtl)}, so an answer cached just before ${at(plan.lowerAt)} still carries the old TTL at the switch and lasts until ${at(r.drainEnd)}.`,
@@ -56,6 +59,7 @@ export function findings(plan: Plan, results: ChangeResult[]): Finding[] {
 
     if (r.source === 'negative')
       out.push({
+        id: 'negative',
         level: 'risk',
         title: `${short(change.name, plan)} is a new name: "does not exist" may be cached`,
         detail: `Anyone who asked for it before the switch got "no such name", which resolvers keep for the zone's negative TTL, ${fmt(negativeTtl(plan.zone))} (the smaller of the SOA minimum and the SOA's own TTL).`,
@@ -65,6 +69,7 @@ export function findings(plan: Plan, results: ChangeResult[]): Finding[] {
 
     if (r.source === 'wildcard')
       out.push({
+        id: 'wildcard',
         level: 'risk',
         title: `${short(change.name, plan)} is answered by a wildcard today`,
         detail: `${short(old!.name, plan)} answers for it with a ${fmt(old!.ttl)} TTL. Lowering TTLs on other records does not shorten this, and the new record only takes over once that answer expires.`,
@@ -74,6 +79,7 @@ export function findings(plan: Plan, results: ChangeResult[]): Finding[] {
 
     if (old && old.type === 'CNAME' && change.type !== 'CNAME')
       out.push({
+        id: 'cname-type',
         level: 'risk',
         title: `${short(change.name, plan)} is a CNAME today and becomes a ${change.type}`,
         detail: 'A name with a CNAME cannot hold other records. The CNAME has to be removed in the same change, and resolvers follow the old target until the CNAME expires.',
@@ -83,6 +89,7 @@ export function findings(plan: Plan, results: ChangeResult[]): Finding[] {
 
     for (const f of r.followers)
       out.push({
+        id: 'follower',
         level: 'note',
         title: `${short(f.name, plan)} ${f.type} points at ${short(change.name, plan)} and moves with it`,
         detail: `Resolvers cache the ${f.type} and ${short(change.name, plan)} separately, so ${short(f.name, plan)} switches when ${short(change.name, plan)} does. Its own TTL does not hold the old address.`,
@@ -93,6 +100,7 @@ export function findings(plan: Plan, results: ChangeResult[]): Finding[] {
 
   if (plan.lowTtl < RESOLVER_FLOOR)
     out.push({
+      id: 'floor',
       level: 'note',
       title: `A ${plan.lowTtl} s TTL is shorter than many resolvers honour`,
       detail: `Some resolvers and operating systems cache for at least ${RESOLVER_FLOOR} s whatever the record says, so the switch is not faster below that.`,
@@ -104,6 +112,7 @@ export function findings(plan: Plan, results: ChangeResult[]): Finding[] {
   const safeOff = drainEnd + plan.margin * 1000
   if (plan.oldOffAt !== null && plan.oldOffAt < safeOff)
     out.push({
+      id: 'off-early',
       level: 'stale',
       title: 'The old server goes before every cached answer has expired',
       detail: `It is planned to stop at ${at(plan.oldOffAt)}. The last cached old answer lasts until ${at(drainEnd)}, and the margin of ${fmt(plan.margin)} covers resolvers that serve stale answers when they cannot refresh.`,

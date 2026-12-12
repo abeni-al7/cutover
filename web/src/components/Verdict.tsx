@@ -24,7 +24,7 @@ export function VerdictBand({ report }: { report: Report }) {
           <div key={k}>
             <dt>{k}</dt>
             <dd className="mono">{utc(t)}</dd>
-            <dd className="local">{local(t)}</dd>
+            <dd className="local mono">{local(t)}</dd>
           </div>
         ))}
         <div>

@@ -647,6 +647,12 @@ a {
   color: var(--paper);
 }
 
+.grade-dead {
+  border-color: var(--red-ink);
+  background: var(--red-ink);
+  color: var(--paper);
+}
+
 .grade-risk {
   border-color: var(--ink);
   color: var(--ink);
@@ -751,8 +757,9 @@ a {
   fill: var(--red-ink);
 }
 
-.mark.is-lower.is-late text {
-  text-decoration: underline;
+.mark.is-deadline line {
+  stroke: var(--ink);
+  stroke-dasharray: 1 2;
 }
 
 .rail-name {
@@ -881,10 +888,9 @@ a {
 
 .step {
   display: grid;
-  grid-template-columns: 13rem 11rem minmax(0, 1fr);
+  grid-template-columns: 12.5rem 14rem minmax(0, 1fr);
   gap: var(--s-4);
-  padding: var(--s-3) 0 var(--s-3) var(--s-3);
-  border-left: 3px solid transparent;
+  padding: var(--s-3) var(--s-3);
   border-bottom: 1px solid var(--rule-2);
   font-size: 0.9375rem;
 }
@@ -913,7 +919,16 @@ a {
 }
 
 .step.is-wrong {
-  border-left-color: var(--ink);
+  border-top: 2px solid var(--ink);
+  background: var(--sheet-2);
+}
+
+.step.is-wrong.is-dead {
+  border-top-color: var(--red-ink);
+}
+
+.step.is-wrong .step-time {
+  font-weight: 700;
 }
 
 .step-what .step-flag {

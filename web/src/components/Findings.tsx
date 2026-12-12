@@ -1,5 +1,5 @@
 import type { Report } from '@cutover/core'
-import { LEVEL_WORD } from '../lib/view.ts'
+import { grade } from '../lib/view.ts'
 import { Coded } from './Coded.tsx'
 
 export function Findings({ report, lit, onLine }: { report: Report; lit: number | null; onLine: (line: number) => void }) {
@@ -22,7 +22,7 @@ export function Findings({ report, lit, onLine }: { report: Report; lit: number 
           <li key={i} id={`finding-${i + 1}`} className={`finding is-${f.level}${lit === i + 1 ? ' is-lit' : ''}`}>
             <p className="finding-head">
               <span className="finding-n mono">F{i + 1}</span>
-              <span className={`grade grade-${f.level}`}>{LEVEL_WORD[f.level]}</span>
+              <span className={`grade grade-${grade(f).cls}`}>{grade(f).word}</span>
               {f.line > 0 && (
                 <button type="button" className="line-btn mono" onClick={() => onLine(f.line)}>
                   line {f.line}

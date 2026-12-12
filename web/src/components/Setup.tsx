@@ -35,7 +35,7 @@ export const PlanPanel = forwardRef<HTMLTextAreaElement, { value: string; proble
         <input ref={file} type="file" accept=".yml,.yaml" hidden onChange={(e) => void read(e.target.files?.[0])} />
         {problems.length > 0 && (
           <ul className="problems" role="status" aria-label="Problems reading the plan">
-            {problems.slice(0, 6).map((p, i) => (
+            {[...problems].sort((a, b) => a.line - b.line).slice(0, 6).map((p, i) => (
               <li key={i}>
                 <button type="button" className="line-btn mono" onClick={() => onLine(p.line)}>
                   line {p.line}

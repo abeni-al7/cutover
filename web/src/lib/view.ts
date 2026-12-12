@@ -1,9 +1,13 @@
 // The simulcast chart's dial scale and rails, from a report.
 // Time is compressed like a tuning dial: minutes near the switch get room, days far from it are squeezed.
 
-import type { Level, Report } from '@cutover/core'
+import type { Finding, Report } from '@cutover/core'
 
-export const LEVEL_WORD: Record<Level, string> = { stale: 'Too late', risk: 'Lingers', note: 'Check' }
+/** The grade word names the cause: only the old server going early is dead air. */
+export function grade(f: Finding): { word: string; cls: string } {
+  if (f.id === 'off-early') return { word: 'Dead air', cls: 'dead' }
+  return { stale: { word: 'Too late', cls: 'stale' }, risk: { word: 'Lingers', cls: 'risk' }, note: { word: 'Check', cls: 'note' } }[f.level]
+}
 
 const MIN = 60
 
@@ -39,7 +43,7 @@ export interface Chart {
   switchAt: number
   ticks: number[]
   rails: Rail[]
-  marks: { kind: 'lower' | 'switch' | 'drain' | 'off'; at: number; late?: boolean }[]
+  marks: { kind: 'deadline' | 'lower' | 'switch' | 'drain' | 'off'; at: number; late?: boolean; label: string }[]
 }
 
 export function chart(r: Report): Chart {
@@ -74,10 +78,14 @@ export function chart(r: Report): Chart {
   })
 
   const marks: Chart['marks'] = []
-  if (lower) marks.push({ kind: 'lower', at: lower.at, late: lower.at > lower.deadline! })
-  marks.push({ kind: 'switch', at: s })
-  if (drainEnd > s) marks.push({ kind: 'drain', at: drainEnd })
-  marks.push({ kind: 'off', at: off, late: off < safeOff })
+  if (lower) {
+    const late = lower.at > lower.deadline!
+    if (lower.at !== lower.deadline) marks.push({ kind: 'deadline', at: lower.deadline!, label: 'Lower TTLs by' })
+    marks.push({ kind: 'lower', at: lower.at, late, label: late ? `TTLs lowered ${span(lower.at - lower.deadline!)} late` : 'TTLs lowered' })
+  }
+  marks.push({ kind: 'switch', at: s, label: 'Switch' })
+  if (drainEnd > s) marks.push({ kind: 'drain', at: drainEnd, label: 'Last old answer' })
+  marks.push({ kind: 'off', at: off, late: off < safeOff, label: 'Old server off' })
   return { start, end, switchAt: s, ticks, rails, marks }
 }
 
@@ -101,7 +109,19 @@ export function utc(t: number): string {
   return `${d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} UTC`
 }
 
-/** The reader's own clock, with its zone name. */
+/** The reader's own clock in the same shape as utc(): "Tue 15 Dec 12:00 GMT+3". */
 export function local(t: number): string {
-  return new Date(t).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' })
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'short' })
+      .formatToParts(new Date(t))
+      .map((p) => [p.type, p.value]),
+  )
+  return `${parts.weekday} ${parts.day} ${parts.month} ${parts.hour}:${parts.minute} ${parts.timeZoneName}`
+}
+
+function span(ms: number): string {
+  const s = Math.round(ms / 1000)
+  if (s < 3600) return `${Math.round(s / 60)} min`
+  if (s < 86400) return `${+(s / 3600).toFixed(1)} h`
+  return `${+(s / 86400).toFixed(1)} d`
 }
