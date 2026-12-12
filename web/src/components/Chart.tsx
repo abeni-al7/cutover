@@ -52,11 +52,9 @@ export function SimulcastChart({ report }: { report: Report }) {
 
   return (
     <section className="panel" id="chart" aria-labelledby="chart-h">
-      <header className="panel-head">
-        <h2 id="chart-h" className="panel-title">
-          The changeover
-        </h2>
-      </header>
+      <h2 id="chart-h" className="panel-title">
+        The changeover
+      </h2>
       <p className="panel-intro">
         Each name has an old rail and a new one. After the switch, resolvers that cached the old answer keep sending people to the old server (hatched) until it expires.{' '}
         {dead ? <strong className="is-dead">Where the old server is already off, they get nothing: dead air.</strong> : 'The old server outlives every cached answer.'} The scale is compressed like a tuning dial: minutes near the switch get more room than days.
@@ -69,7 +67,7 @@ export function SimulcastChart({ report }: { report: Report }) {
               <line x1="0" y1="0" x2="0" y2="6" className="hatch-line" />
             </pattern>
             <pattern id="hatch-missing" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <rect width="6" height="6" className="hatch-missing-ground" />
+              <rect width="6" height="6" className="hatch-ground" />
               <line x1="0" y1="0" x2="0" y2="6" className="hatch-missing-line" />
             </pattern>
           </defs>
@@ -94,7 +92,7 @@ export function SimulcastChart({ report }: { report: Report }) {
             const row = rows[i]!
             const anchor = anchorOf(mx)
             return (
-              <g key={i} className={`mark is-${m.kind}${m.late ? ' is-late' : ''}`}>
+              <g key={i} className={`mark is-${m.kind}${m.late ? ' is-late' : ''}${m.short ? ' is-short' : ''}`}>
                 {/* The line stops above the tick labels and starts again below them. */}
                 <line x1={mx} x2={mx} y1={14 + row * MARK_ROW} y2={TOP - 30} />
                 <line x1={mx} x2={mx} y1={TOP - 14} y2={height - 4} />

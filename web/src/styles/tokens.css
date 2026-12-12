@@ -26,7 +26,6 @@
   /* Dead air: the old server is gone while cached answers still point at it. Only that. */
   --red: #b8291e;
   --red-ink: #9c2218;
-  --red-on-ink: #ffb3ae;
 
   --sans: 'Schibsted Grotesk', system-ui, sans-serif;
   --mono: 'Martian Mono', ui-monospace, monospace;

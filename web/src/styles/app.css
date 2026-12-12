@@ -335,7 +335,7 @@ a {
 
 .example-story svg {
   flex: none;
-  margin-top: 4px;
+  margin-top: var(--s-1);
 }
 
 /* The verdict. */
@@ -388,11 +388,8 @@ a {
 }
 
 .verdict-facts dd {
-  min-width: 3ch;
   margin: 0;
-  font-size: 1.1875rem;
-  font-weight: 700;
-  text-align: right;
+  font-weight: 600;
 }
 
 .inline-row {
@@ -464,7 +461,7 @@ a {
   border: 0;
   background: none;
   color: var(--ink);
-  font: 700 0.875rem var(--mono);
+  font: 600 0.875rem var(--mono);
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -688,6 +685,10 @@ a {
   font-weight: 700;
 }
 
+.finding-title code {
+  font-weight: 600;
+}
+
 .finding-why {
   color: var(--ink-2);
 }
@@ -757,6 +758,12 @@ a {
   fill: var(--red-ink);
 }
 
+.mark.is-off.is-short line {
+  stroke: var(--ink);
+  stroke-dasharray: none;
+  stroke-width: 2;
+}
+
 .mark.is-deadline line {
   stroke: var(--ink);
   stroke-dasharray: 1 2;
@@ -802,16 +809,12 @@ a {
   fill: var(--new);
 }
 
-.hatch-ground {
-  fill: var(--paper);
-}
-
 .hatch-line {
   stroke: var(--old);
   stroke-width: 3;
 }
 
-.hatch-missing-ground {
+.hatch-ground {
   fill: var(--paper);
 }
 
@@ -890,7 +893,7 @@ a {
   display: grid;
   grid-template-columns: 12.5rem 14rem minmax(0, 1fr);
   gap: var(--s-4);
-  padding: var(--s-3) var(--s-3);
+  padding: var(--s-3) 0;
   border-bottom: 1px solid var(--rule-2);
   font-size: 0.9375rem;
 }
@@ -906,7 +909,7 @@ a {
 
 .step-local {
   color: var(--ink-2);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
 .step-what {
@@ -928,7 +931,7 @@ a {
 }
 
 .step.is-wrong .step-time {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .step-what .step-flag {

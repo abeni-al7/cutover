@@ -1,0 +1,602 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T19:41:26+00:00",
+  "title": "Design System: Cutover",
+  "extensions": {
+    "colorMeta": {
+      "shell": {
+        "role": "primary",
+        "displayName": "Log Ink",
+        "canonical": "#1d2a2c",
+        "oklch": "oklch(27.4% 0.018 208)",
+        "tonalRamp": [
+          "#080c0d",
+          "#202628",
+          "#3a4446",
+          "#576466",
+          "#788587",
+          "#9ca8a9",
+          "#c2cbcc",
+          "#eaf0f1"
+        ]
+      },
+      "shell-2": {
+        "role": "primary",
+        "displayName": "Ink, Lit",
+        "canonical": "#2f3f42",
+        "oklch": "oklch(35.5% 0.021 210)",
+        "tonalRamp": [
+          "#070c0d",
+          "#1f2728",
+          "#394447",
+          "#556467",
+          "#768689",
+          "#9aa8aa",
+          "#c1cbcd",
+          "#e9f0f1"
+        ]
+      },
+      "shell-tint": {
+        "role": "primary",
+        "displayName": "Ink Tint",
+        "canonical": "#e3e9e7",
+        "oklch": "oklch(92.9% 0.007 174)",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#232625",
+          "#3f4342",
+          "#5e6261",
+          "#7f8482",
+          "#a2a6a5",
+          "#c7cac9",
+          "#edefee"
+        ]
+      },
+      "on-shell": {
+        "role": "primary",
+        "displayName": "Band Lettering",
+        "canonical": "#eef2f0",
+        "oklch": "oklch(95.8% 0.005 165)",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#242525",
+          "#404341",
+          "#5f6260",
+          "#808382",
+          "#a3a6a4",
+          "#c7cac9",
+          "#edefee"
+        ]
+      },
+      "on-shell-2": {
+        "role": "primary",
+        "displayName": "Band Lettering, Dim",
+        "canonical": "#b5c2c0",
+        "oklch": "oklch(80.3% 0.015 186)",
+        "tonalRamp": [
+          "#090c0b",
+          "#212626",
+          "#3c4443",
+          "#596462",
+          "#7a8583",
+          "#9ea7a6",
+          "#c4cbca",
+          "#ebf0ef"
+        ]
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Dead-Air Red",
+        "canonical": "#b8291e",
+        "oklch": "oklch(51.3% 0.181 29)",
+        "tonalRamp": [
+          "#1f0000",
+          "#470d08",
+          "#742119",
+          "#a4372b",
+          "#cb5b4c",
+          "#e5887a",
+          "#feb4a8",
+          "#ffe0d7"
+        ]
+      },
+      "red-ink": {
+        "role": "tertiary",
+        "displayName": "Dead-Air Red Ink",
+        "canonical": "#9c2218",
+        "oklch": "oklch(45.5% 0.160 29)",
+        "tonalRamp": [
+          "#1f0000",
+          "#470d08",
+          "#742119",
+          "#a4372b",
+          "#cb5b4c",
+          "#e58879",
+          "#feb4a8",
+          "#ffe0d7"
+        ]
+      },
+      "old": {
+        "role": "secondary",
+        "displayName": "Old Transmitter Amber",
+        "canonical": "#94560f",
+        "oklch": "oklch(51.4% 0.112 62)",
+        "tonalRamp": [
+          "#170600",
+          "#3a1d00",
+          "#603607",
+          "#8a5217",
+          "#ae733c",
+          "#cb9a6f",
+          "#e8c1a0",
+          "#ffe9d2"
+        ]
+      },
+      "new": {
+        "role": "secondary",
+        "displayName": "New Transmitter Petrol",
+        "canonical": "#1f6680",
+        "oklch": "oklch(47.9% 0.080 227)",
+        "tonalRamp": [
+          "#000d15",
+          "#072936",
+          "#19485a",
+          "#2d6981",
+          "#508ba4",
+          "#7eadc2",
+          "#acd0e0",
+          "#daf3fe"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#e6ebe8",
+        "oklch": "oklch(93.5% 0.007 160)",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#242624",
+          "#404341",
+          "#5e6260",
+          "#7f8381",
+          "#a2a6a4",
+          "#c7cac8",
+          "#edefee"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Log Sheet",
+        "canonical": "#fafbfa",
+        "oklch": "oklch(98.7% 0.002 146)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#414241",
+          "#616161",
+          "#828282",
+          "#a4a5a4",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "sheet-2": {
+        "role": "neutral",
+        "displayName": "Log Sheet, Shaded",
+        "canonical": "#eff3f1",
+        "oklch": "oklch(96.1% 0.005 165)",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#242525",
+          "#404341",
+          "#5f6260",
+          "#808382",
+          "#a3a6a4",
+          "#c7cac9",
+          "#edefee"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "chart": {
+        "role": "neutral",
+        "displayName": "Chart Paper",
+        "canonical": "#eef2f0",
+        "oklch": "oklch(95.8% 0.005 165)",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#242525",
+          "#404341",
+          "#5f6260",
+          "#808382",
+          "#a3a6a4",
+          "#c7cac9",
+          "#edefee"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#c2cbc7",
+        "oklch": "oklch(83.4% 0.011 168)",
+        "tonalRamp": [
+          "#090c0b",
+          "#222624",
+          "#3e4341",
+          "#5c6360",
+          "#7d8481",
+          "#a0a7a4",
+          "#c5cac8",
+          "#ecefee"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Faint Rule",
+        "canonical": "#dfe5e2",
+        "oklch": "oklch(91.6% 0.008 165)",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#232624",
+          "#3f4341",
+          "#5e6260",
+          "#7f8481",
+          "#a2a6a4",
+          "#c7cac8",
+          "#edefee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1d2a2c",
+        "oklch": "oklch(27.4% 0.018 208)",
+        "tonalRamp": [
+          "#080c0d",
+          "#202628",
+          "#3a4446",
+          "#576466",
+          "#788587",
+          "#9ca8a9",
+          "#c2cbcc",
+          "#eaf0f1"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink, Second",
+        "canonical": "#435254",
+        "oklch": "oklch(42.6% 0.019 206)",
+        "tonalRamp": [
+          "#080c0d",
+          "#1f2728",
+          "#3a4446",
+          "#566466",
+          "#778687",
+          "#9ba8a9",
+          "#c2cbcc",
+          "#e9f0f1"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink, Third",
+        "canonical": "#5a6a6c",
+        "oklch": "oklch(51.2% 0.020 206)",
+        "tonalRamp": [
+          "#080c0d",
+          "#1f2728",
+          "#394446",
+          "#566466",
+          "#778687",
+          "#9ba8a9",
+          "#c1cbcc",
+          "#e9f0f1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "sign": {
+        "displayName": "Sign",
+        "purpose": "The verdict one word: Dead air, Too late, Lingers, Clear."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "The verdict sentence only."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Cutover beside its glyph; the empty-state heading."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Panel titles, with a count in third ink at 400."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; intros 75ch, verdict line 48ch, footer 90ch."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Hints, example story, problems, step rows, citation summaries, footer."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Every button; tabs use 1rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chart legend, Examples menu descriptions."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Grade tags."
+      },
+      "marker": {
+        "displayName": "Marker",
+        "purpose": "Chart marker labels (SVG text): Switch, Lower TTLs by, Last old answer, Old server off."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Plan textarea, inline code, shared link, the switch note under the chart."
+      },
+      "data-time": {
+        "displayName": "Data Time",
+        "purpose": "The UTC time leading each step row."
+      },
+      "data-fact": {
+        "displayName": "Data Fact",
+        "purpose": "Verdict UTC deadlines and findings count; local times beneath at 0.8125rem 400."
+      },
+      "data-small": {
+        "displayName": "Data Small",
+        "purpose": "Line buttons and finding numbers."
+      },
+      "rail-name": {
+        "displayName": "Rail Name",
+        "purpose": "The changed name at the head of its rails."
+      },
+      "dial": {
+        "displayName": "Dial",
+        "purpose": "Tick labels, rail type and old TTL, old/new keys (SVG text)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tab-rule",
+        "value": "inset 0 3px 0 var(--ink)",
+        "purpose": "The 3px ink rule on the selected tab. A rule, not elevation; the system has no shadows."
+      }
+    ],
+    "patterns": [
+      {
+        "name": "simulcast-hatch",
+        "value": "SVG pattern 6x6, rotate(45), paper ground, 3px var(--old) line; legend: repeating-linear-gradient(45deg, var(--old) 0 2px, var(--paper) 2px 5px)",
+        "purpose": "Cached old answers still reaching the old server after the switch."
+      },
+      {
+        "name": "missing-hatch",
+        "value": "SVG pattern 6x6, rotate(45), paper ground, 2px var(--ink-3) line",
+        "purpose": "A name that did not exist: \"no such name\" still cached."
+      },
+      {
+        "name": "margin-dash",
+        "value": "paper fill, var(--old) stroke, dasharray 3 2",
+        "purpose": "The margin the old server is kept running after the last cached answer."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing curve, token --ease."
+      },
+      {
+        "name": "state-change",
+        "value": "160ms",
+        "purpose": "Background and border colour changes on buttons. Nothing moves."
+      },
+      {
+        "name": "jump",
+        "value": "scrollIntoView smooth, block center",
+        "purpose": "Line buttons select the plan line; citations scroll to the cited finding; header Share and Explain scroll to the tabs (block start)."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition none, scroll-behavior auto",
+        "purpose": "prefers-reduced-motion: reduce removes every transition."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "one-column",
+        "value": "900px"
+      },
+      {
+        "name": "compact",
+        "value": "760px"
+      },
+      {
+        "name": "chart-narrow",
+        "value": "600px (chart drawing width, JS)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bar Button",
+      "kind": "button",
+      "refersTo": "button-bar",
+      "description": "Header actions on the ink band: Examples, Share, Explain, each with a 16px stroke icon.",
+      "html": "<div class=\"ds-band\"><button class=\"ds-btn ds-btn-bar\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 17H7A5 5 0 0 1 7 7h2\"/><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\"/><line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\"/></svg> Share</button></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:0;background:none;color:inherit;font:700 0.9375rem/1 var(--sans,'Schibsted Grotesk',system-ui,sans-serif);cursor:pointer;transition:background-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1)),border-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1))}.ds-btn:focus-visible{outline:2px solid var(--shell,#1d2a2c);outline-offset:2px}.ds-btn:disabled{opacity:.55;cursor:not-allowed}.ds-band{padding:8px 24px;background:var(--shell,#1d2a2c)}.ds-btn-bar{border-color:var(--on-shell-2,#b5c2c0);color:var(--on-shell,#eef2f0)}.ds-btn-bar:hover:not(:disabled){background:var(--shell-2,#2f3f42)}.ds-btn-bar:focus-visible{outline-color:var(--on-shell,#eef2f0)}"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "The primary action inside a panel: Make a link, Copy link, Explain this plan.",
+      "html": "<button class=\"ds-btn ds-btn-ink\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 17H7A5 5 0 0 1 7 7h2\"/><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\"/><line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\"/></svg> Make a link</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:0;background:none;color:inherit;font:700 0.9375rem/1 var(--sans,'Schibsted Grotesk',system-ui,sans-serif);cursor:pointer;transition:background-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1)),border-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1))}.ds-btn:focus-visible{outline:2px solid var(--shell,#1d2a2c);outline-offset:2px}.ds-btn:disabled{opacity:.55;cursor:not-allowed}.ds-btn-ink{background:var(--ink,#1d2a2c);color:var(--sheet,#fafbfa)}.ds-btn-ink:hover:not(:disabled){background:var(--shell-2,#2f3f42)}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "line-button",
+      "description": "Jumps to a line of the plan from a finding or problem.",
+      "html": "<button class=\"ds-line\">line 16</button>",
+      "css": ".ds-line{position:relative;min-height:26px;padding:0 8px;border:1px solid var(--ink-3,#5a6a6c);border-radius:0;background:var(--sheet,#fafbfa);color:var(--ink,#1d2a2c);font:400 .75rem var(--mono,'Martian Mono',ui-monospace,monospace);cursor:pointer}.ds-line::before{content:'';position:absolute;inset:-9px -2px}.ds-line:hover{border-color:var(--ink,#1d2a2c)}.ds-line:focus-visible{outline:2px solid var(--shell,#1d2a2c);outline-offset:2px}"
+    },
+    {
+      "name": "Plan Input",
+      "kind": "input",
+      "refersTo": "input-code",
+      "description": "The YAML plan textarea in mono; border and a 2px ring turn ink on focus.",
+      "html": "<textarea class=\"ds-code\" spellcheck=\"false\" wrap=\"off\">switch_at: 2026-12-15T09:00:00Z\nlower_at: 2026-12-14T21:00:00Z\nlow_ttl: 300\nmargin: 1h</textarea>",
+      "css": ".ds-code{width:100%;height:120px;padding:12px;border:1px solid var(--ink-3,#5a6a6c);border-radius:0;background:var(--sheet,#fafbfa);color:var(--ink,#1d2a2c);font:400 .8125rem/1.6 var(--mono,'Martian Mono',ui-monospace,monospace);resize:vertical}.ds-code:focus{border-color:var(--ink,#1d2a2c);outline:2px solid var(--ink,#1d2a2c);outline-offset:0}"
+    },
+    {
+      "name": "The Changeover Chart",
+      "kind": "custom",
+      "refersTo": "changeover-chart",
+      "description": "Signature: a dial scale centred on the switch, an old and a new rail per name, simulcast hatched, dead air red, and the legend in words.",
+      "html": "<div class=\"ds-chart\"><svg width=\"560\" height=\"166\" role=\"img\" aria-label=\"Changeover timeline. api old answers last 12 h after the switch.\"><defs><pattern id=\"ds-hatch\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><rect width=\"6\" height=\"6\" fill=\"#fff\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"6\" class=\"ds-hl\"/></pattern></defs><line class=\"ds-scale\" x1=\"164\" x2=\"536\" y1=\"72\" y2=\"72\"/><line class=\"ds-tick\" x1=\"220\" x2=\"220\" y1=\"66\" y2=\"78\"/><text class=\"ds-tl\" x=\"220\" y=\"90\" text-anchor=\"middle\">−12 h</text><line class=\"ds-tick\" x1=\"300\" x2=\"300\" y1=\"66\" y2=\"78\"/><text class=\"ds-tl\" x=\"300\" y=\"90\" text-anchor=\"middle\">−1 h</text><line class=\"ds-tick\" x1=\"430\" x2=\"430\" y1=\"66\" y2=\"78\"/><text class=\"ds-tl\" x=\"430\" y=\"90\" text-anchor=\"middle\">+1 h</text><line class=\"ds-tick\" x1=\"500\" x2=\"500\" y1=\"66\" y2=\"78\"/><text class=\"ds-tl\" x=\"500\" y=\"90\" text-anchor=\"middle\">+12 h</text><g class=\"ds-mark ds-switch\"><line x1=\"365\" x2=\"365\" y1=\"14\" y2=\"162\"/><text x=\"365\" y=\"10\" text-anchor=\"middle\">Switch</text></g><g class=\"ds-mark\"><line x1=\"500\" x2=\"500\" y1=\"32\" y2=\"162\"/><text x=\"500\" y=\"28\" text-anchor=\"middle\">Last old answer</text></g><g class=\"ds-mark ds-late\"><line x1=\"430\" x2=\"430\" y1=\"14\" y2=\"162\"/><text x=\"430\" y=\"10\" text-anchor=\"middle\">Old server off</text></g><text class=\"ds-rn\" x=\"0\" y=\"116\">api</text><text class=\"ds-rt\" x=\"0\" y=\"134\">A, old 12 h</text><text class=\"ds-rt\" x=\"156\" y=\"116\" text-anchor=\"end\">old</text><text class=\"ds-rt\" x=\"156\" y=\"134\" text-anchor=\"end\">new</text><rect class=\"ds-old\" x=\"164\" y=\"108\" width=\"201\" height=\"10\"/><rect class=\"ds-sim\" x=\"365\" y=\"108\" width=\"65\" height=\"10\"/><rect class=\"ds-dead\" x=\"430\" y=\"108\" width=\"70\" height=\"10\"/><rect class=\"ds-new\" x=\"365\" y=\"126\" width=\"171\" height=\"10\"/></svg></div><ul class=\"ds-legend\"><li><span class=\"ds-key ds-k-old\"></span>Old server answers</li><li><span class=\"ds-key ds-k-sim\"></span>Cached old answers still arrive</li><li class=\"ds-is-dead\"><span class=\"ds-key ds-k-dead\"></span>Dead air: old server off, answers still point at it</li><li><span class=\"ds-key ds-k-new\"></span>New server answers</li></ul>",
+      "css": ".ds-chart{padding:16px;border:1px solid var(--rule,#c2cbc7);background:var(--chart,#eef2f0);overflow-x:auto;font-family:var(--mono,'Martian Mono',ui-monospace,monospace)}.ds-scale{stroke:var(--ink,#1d2a2c);stroke-width:1.5}.ds-tick{stroke:var(--ink-3,#5a6a6c)}.ds-tl{fill:var(--ink-2,#435254);font-size:11px}.ds-mark line{stroke:var(--ink-3,#5a6a6c);stroke-dasharray:2 3}.ds-mark text{fill:var(--ink,#1d2a2c);font:700 12px var(--sans,'Schibsted Grotesk',system-ui,sans-serif)}.ds-switch line{stroke:var(--ink,#1d2a2c);stroke-dasharray:none;stroke-width:2}.ds-late line{stroke:var(--red,#b8291e);stroke-dasharray:none;stroke-width:2}.ds-late text{fill:var(--red-ink,#9c2218)}.ds-rn{fill:var(--ink,#1d2a2c);font-size:13px;font-weight:600}.ds-rt{fill:var(--ink-3,#5a6a6c);font-size:11px}.ds-old{fill:var(--old,#94560f)}.ds-sim{fill:url(#ds-hatch);stroke:var(--old,#94560f)}.ds-hl{stroke:var(--old,#94560f);stroke-width:3}.ds-dead{fill:var(--red,#b8291e)}.ds-new{fill:var(--new,#1f6680)}.ds-legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin:16px 0 0;padding:0;list-style:none;font:400 .875rem var(--sans,'Schibsted Grotesk',system-ui,sans-serif);color:var(--ink,#1d2a2c)}.ds-legend li{display:flex;align-items:center;gap:8px}.ds-is-dead{color:var(--red-ink,#9c2218);font-weight:700}.ds-key{width:24px;height:10px;border:1px solid transparent}.ds-k-old{background:var(--old,#94560f)}.ds-k-sim{border-color:var(--old,#94560f);background:repeating-linear-gradient(45deg,var(--old,#94560f) 0 2px,var(--paper,#fff) 2px 5px)}.ds-k-dead{background:var(--red,#b8291e)}.ds-k-new{background:var(--new,#1f6680)}"
+    },
+    {
+      "name": "Verdict Band",
+      "kind": "card",
+      "refersTo": "verdict-band",
+      "description": "2px ink frame, one sign word, the verdict sentence, and the deadlines in both clocks.",
+      "html": "<section class=\"ds-verdict\"><div class=\"ds-vt\"><p class=\"ds-sign\">Dead air</p><h2>Users will reach the old server after it is gone</h2><p class=\"ds-l2\">A TTL is lowered too late or the old server stops before every cached answer has expired.</p></div><dl class=\"ds-facts\"><div><dt>Lower TTLs by</dt><dd>Mon 14 Dec 09:00 UTC</dd><dd class=\"ds-local\">Mon 14 Dec 12:00 GMT+3</dd></div><div><dt>Old server can go from</dt><dd>Tue 15 Dec 22:00 UTC</dd><dd class=\"ds-local\">Wed 16 Dec 01:00 GMT+3</dd></div><div><dt>Findings</dt><dd>4</dd></div></dl></section>",
+      "css": ".ds-verdict{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border:2px solid var(--ink,#1d2a2c);background:var(--sheet,#fafbfa);color:var(--ink,#1d2a2c);font-family:var(--sans,'Schibsted Grotesk',system-ui,sans-serif)}.ds-vt{display:grid;align-content:center;gap:8px;padding:24px}.ds-sign{margin:0;font-size:clamp(2.5rem,4vw,3.5rem);font-weight:700;line-height:1;color:var(--red-ink,#9c2218)}.ds-vt h2{margin:0;font-size:clamp(1.5rem,1.1rem + 1vw,2.125rem);line-height:1.15;text-wrap:balance}.ds-l2{margin:0;max-width:48ch;color:var(--ink-2,#435254)}.ds-facts{display:grid;align-content:center;margin:0;padding:12px 24px;border-left:1px solid var(--rule,#c2cbc7)}.ds-facts div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule-2,#dfe5e2)}.ds-facts div:last-child{border-bottom:0}.ds-facts dt{color:var(--ink-2,#435254)}.ds-facts dd{margin:0;font:600 .9375rem var(--mono,'Martian Mono',ui-monospace,monospace);font-variant-numeric:tabular-nums}.ds-facts dd.ds-local{color:var(--ink-2,#435254);font-size:.8125rem;font-weight:400}"
+    },
+    {
+      "name": "Step Row",
+      "kind": "custom",
+      "refersTo": "step-row",
+      "description": "The steps rack: UTC, local time, what happens; a stop that comes too early carries a red-ink rule and flag.",
+      "html": "<ol class=\"ds-steps\"><li class=\"ds-step\"><span class=\"ds-st\">Tue 15 Dec 09:00 UTC</span><span class=\"ds-sl\">Tue 15 Dec 12:00 GMT+3</span><span class=\"ds-sw\"><strong>Change the records</strong><span>Point the records at the new server.</span></span></li><li class=\"ds-step ds-wrong ds-dead\"><span class=\"ds-st\">Tue 15 Dec 10:00 UTC</span><span class=\"ds-sl\">Tue 15 Dec 13:00 GMT+3</span><span class=\"ds-sw\"><strong>Old server stops</strong><span>After the drain plus the margin.</span><span class=\"ds-flag\">Too early: not safe before Tue 15 Dec 22:00 UTC</span></span></li></ol>",
+      "css": ".ds-steps{margin:0;padding:0;list-style:none;background:var(--sheet,#fafbfa);color:var(--ink,#1d2a2c);font-family:var(--sans,'Schibsted Grotesk',system-ui,sans-serif)}.ds-step{display:grid;grid-template-columns:12.5rem 14rem minmax(0,1fr);gap:16px;padding:12px;border-bottom:1px solid var(--rule-2,#dfe5e2);font-size:.9375rem}.ds-st{font:600 .8125rem var(--mono,'Martian Mono',ui-monospace,monospace)}.ds-sl{color:var(--ink-2,#435254);font:400 .875rem var(--mono,'Martian Mono',ui-monospace,monospace)}.ds-sw{display:grid;gap:2px}.ds-sw span{color:var(--ink-2,#435254)}.ds-wrong{border-top:2px solid var(--ink,#1d2a2c);background:var(--sheet-2,#eff3f1)}.ds-wrong.ds-dead{border-top-color:var(--red-ink,#9c2218)}.ds-sw .ds-flag{color:var(--red-ink,#9c2218);font-weight:700}"
+    },
+    {
+      "name": "Grade Tag",
+      "kind": "chip",
+      "refersTo": "grade-dead",
+      "description": "A finding grade in words: red ink filled only for Dead air; ink filled for Too late; outlined for Lingers and Check.",
+      "html": "<span class=\"ds-grade ds-g-dead\">Dead air</span> <span class=\"ds-grade ds-g-stale\">Too late</span> <span class=\"ds-grade ds-g-risk\">Lingers</span> <span class=\"ds-grade ds-g-note\">Check</span>",
+      "css": ".ds-grade{display:inline-block;padding:0 8px;border:1px solid var(--ink,#1d2a2c);border-radius:0;font:700 .8125rem/1.5 var(--sans,'Schibsted Grotesk',system-ui,sans-serif);color:var(--ink,#1d2a2c)}.ds-g-dead{border-color:var(--red-ink,#9c2218);background:var(--red-ink,#9c2218);color:var(--paper,#fff)}.ds-g-stale{background:var(--ink,#1d2a2c);color:var(--paper,#fff)}.ds-g-note{border-color:var(--ink-3,#5a6a6c);color:var(--ink-2,#435254)}"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab-selected",
+      "description": "Share and Explain: two full-width tabs, the selected one marked by a 3px inset ink rule.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\" class=\"ds-on\">Share</button><button role=\"tab\" aria-selected=\"false\">Explain</button></div>",
+      "css": ".ds-tabs{display:flex;border:1px solid var(--rule,#c2cbc7)}.ds-tabs button{flex:1;min-height:44px;border:0;border-radius:0;background:var(--sheet-2,#eff3f1);color:var(--ink-2,#435254);font:700 1rem var(--sans,'Schibsted Grotesk',system-ui,sans-serif);cursor:pointer}.ds-tabs button+button{border-left:1px solid var(--rule,#c2cbc7)}.ds-tabs button.ds-on{background:var(--sheet,#fafbfa);color:var(--ink,#1d2a2c);box-shadow:inset 0 3px 0 var(--ink,#1d2a2c)}.ds-tabs button:focus-visible{outline:2px solid var(--shell,#1d2a2c);outline-offset:2px}"
+    },
+    {
+      "name": "Examples Menu",
+      "kind": "nav",
+      "refersTo": "menu",
+      "description": "Examples dropdown under the header: a sheet with a 1px ink border; items tint on hover and focus.",
+      "html": "<ul class=\"ds-menu\"><li><button><strong>Move an API to a new load balancer</strong><span>A one-day TTL lowered only twelve hours before the switch.</span></button></li><li><button><strong>Add a name that did not exist</strong><span>Resolvers may still cache no such name.</span></button></li></ul>",
+      "css": ".ds-menu{width:min(380px,90vw);margin:0;padding:4px 0;list-style:none;border:1px solid var(--ink,#1d2a2c);background:var(--sheet,#fafbfa);color:var(--ink,#1d2a2c);font-family:var(--sans,'Schibsted Grotesk',system-ui,sans-serif)}.ds-menu button{display:grid;gap:4px;width:100%;padding:12px 16px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.ds-menu button span{color:var(--ink-2,#435254);font-size:.875rem}.ds-menu button:hover,.ds-menu button:focus-visible{background:var(--shell-tint,#e3e9e7);outline:2px solid var(--shell,#1d2a2c);outline-offset:-2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Changeover Log",
+    "overview": "**Creative North Star: \"The Changeover Log\"**\n\nCutover treats a DNS change as a transmitter changing frequency. Listeners tuned to the old frequency keep hearing it until they retune, so the broadcaster runs both transmitters in simulcast until the audience has moved, and only then switches the old one off. The page is the engineer's changeover log for one move. A dark ink header band runs across the top; below it lies a cool grey-green ground with near-white log sheets in 1px rules. The working instrument is the changeover chart: a tuning-dial time scale centred on the switch, minutes near it given room and days far from it squeezed, and under it one old rail and one new rail per changed name. The old rail is solid amber-brown until the switch, hatched while cached answers still reach the old server, dashed while the margin keeps it running, and red where the old server is already gone.\n\nThe world is log-sheet paper, ink, two transmitter colours and one alarm. Sentences are Schibsted Grotesk; every time, name, record, line number and dial label is Martian Mono. The page is dense and operational and recomputes as the engineer types. It refuses the category default for this problem: a Gantt chart of tasks. The chart is drawn as a log of signal, not a schedule of work.\n\nColour has owners. Amber-brown is the old transmitter and petrol blue the new one, only on their rails and legend keys. Dead-air red belongs to the time the old server is gone while cached answers still point at it, and to the step, grade and sign that report it. Everything else is ink on sheet and chart paper, and every state also says its word.",
+    "keyCharacteristics": [
+      "Ink header band; grey-green ground; near-white sheet panels with 1px rules; square corners everywhere.",
+      "The changeover chart: a log-compressed dial scale centred on the switch, ticks labelled as signed offsets from it, two 10px rails per name.",
+      "State carried by pattern and dash as well as hue: solid old, hatched simulcast, dashed margin, ink-hatched cached \"no such name\", solid red dead air.",
+      "Every moment in UTC and in the reader's local time, side by side.",
+      "Two faces with fixed roles: Schibsted Grotesk for words, Martian Mono for times, names and records.",
+      "No shadows, no gradients except the 45-degree hatch, no rounded corners, no green."
+    ],
+    "rules": [
+      {
+        "name": "The Dead Air Rule",
+        "body": "Red means the old server is gone while cached answers still point at it: the red rail segment, the late \"Old server off\" line, the \"Dead air\" sign, grade and step flag. A TTL lowered too late, a setup problem or an error is never red; those are ink, told by their words (\"Too late\").",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Transmitters Rule",
+        "body": "Amber-brown is the old server and petrol blue the new one. They appear on the rails, their legend keys and the favicon's two lines, and nowhere else: never on a button, link, state, warning or selection.",
+        "section": "colors"
+      },
+      {
+        "name": "The Word Beside It Rule",
+        "body": "No colour tells a state alone. Each rail has \"old\" and \"new\" (or \"none\") beside it, each segment kind shown has a legend entry in words, every finding carries its grade in words, and every out-of-time step says \"Too late\" or \"Too early\" with the deadline.",
+        "section": "colors"
+      },
+      {
+        "name": "The Off The Log Rule",
+        "body": "Every time, name, record and line number Cutover reads or computes is Martian Mono; every sentence it writes is Schibsted Grotesk. Chart marker labels are words and stay in the sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Loaded Weights Rule",
+        "body": "Schibsted Grotesk is loaded at 400 and 700, Martian Mono at 400 and 600. Mono is never asked for 700; rank inside mono is 400 against 600.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Clocks Rule",
+        "body": "A planned moment is shown in UTC and in the reader's local time, in the same shape (\"Tue 15 Dec 09:00 UTC\", \"Tue 15 Dec 12:00 GMT+3\"): the verdict facts, each step, and the switch note under the chart.",
+        "section": "typography"
+      },
+      {
+        "name": "The Dial Rule",
+        "body": "The time scale is centred on the switch and compressed logarithmically: a moment sits at sign(Δt) × log10(1 + |Δt| / 60 s). Ticks are labelled as signed offsets from the switch (\"−1 h\", \"+5 min\", \"+2 d\"), the switch tick is a 2px ink stroke, and the true clock time of the switch is printed under the chart in both clocks.",
+        "section": "layout"
+      },
+      {
+        "name": "The Rail Pair Rule",
+        "body": "Every changed name gets exactly two rails, old above new, the same length and the same 10px height. The old rail ends where the last cached answer expires or the old server stops, whichever is later; the new rail starts at the switch and runs to the edge.",
+        "section": "layout"
+      },
+      {
+        "name": "The Seams Not Shadows Rule",
+        "body": "Sections are separated by 1px rules and tone (sheet against sheet-2 against chart), never by shadow or lift.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Rail State Rule",
+        "body": "A rail segment's state is told by its pattern and outline as well as its colour: solid, hatched, dashed, solid. A screen with the colours removed still reads, and the legend names each state in words.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do draw the plan as two rails per name, old above new, on a dial scale centred on the switch, with every tick labelled as an offset from it.",
+      "Do hatch the old rail from the switch until its last cached answer expires, and draw dead air in red only where the old server is off before then.",
+      "Do keep amber-brown for the old server and petrol blue for the new one, on their rails and legend keys only.",
+      "Do keep red for dead air and the step, grade and sign that report it, with the words \"Dead air\" or \"Too early\" beside every use.",
+      "Do show every planned moment in UTC and the reader's local time, both in Martian Mono.",
+      "Do set times, names, records and line numbers in Martian Mono at 400 or 600, a step below the surrounding text.",
+      "Do keep every corner square, every rule 1px (2px for the verdict frame, the switch and a late step) and controls at a 44px minimum height (or a 44px hit area)."
+    ],
+    "donts": [
+      "Don't draw the plan as a Gantt chart of tasks; the dial scale is the point.",
+      "Don't use red for a TTL lowered too late, a setup problem or an error; those are ink, told by their words.",
+      "Don't use the transmitter colours for buttons, links, selection, warnings or any state other than which server answers.",
+      "Don't use green, or any colour, for a plan that is clear: \"Clear\" is ink.",
+      "Don't add shadows, gradients or rounded corners; the hatch is the only pattern and the inset 3px rule on the selected tab is a rule.",
+      "Don't ask Martian Mono for 700 or Schibsted Grotesk for anything but 400 and 700."
+    ]
+  }
+}

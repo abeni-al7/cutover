@@ -5,7 +5,9 @@ export function VerdictBand({ report }: { report: Report }) {
   const v = VERDICT_TEXT[report.verdict]
   const off = report.steps.find((s) => s.kind === 'off')!
   const lower = report.steps.find((s) => s.kind === 'lower')
-  const dead = off.earliest !== undefined && off.at < off.earliest
+  const drain = report.steps.find((s) => s.kind === 'drain')
+  // Dead air means the old server is off while cached answers still point at it, before the drain ends.
+  const dead = drain !== undefined && off.at < drain.at
   const sign = report.verdict === 'stale' ? (dead ? 'Dead air' : 'Too late') : report.verdict === 'risky' ? 'Lingers' : 'Clear'
   const facts: [string, number][] = []
   if (lower) facts.push(['Lower TTLs by', lower.deadline!])

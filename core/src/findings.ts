@@ -5,7 +5,7 @@ import { negativeTtl, type ChangeResult, type Plan } from './plan.ts'
 export type Level = 'stale' | 'risk' | 'note'
 
 export interface Finding {
-  id: 'no-lower' | 'late-lower' | 'negative' | 'wildcard' | 'cname-type' | 'follower' | 'floor' | 'off-early'
+  id: 'no-lower' | 'late-lower' | 'negative' | 'wildcard' | 'cname-type' | 'follower' | 'floor' | 'off-early' | 'short-margin'
   level: Level
   title: string
   detail: string
@@ -110,7 +110,16 @@ export function findings(plan: Plan, results: ChangeResult[]): Finding[] {
 
   const drainEnd = Math.max(plan.switchAt, ...results.map((r) => r.drainEnd))
   const safeOff = drainEnd + plan.margin * 1000
-  if (plan.oldOffAt !== null && plan.oldOffAt < safeOff)
+  if (plan.oldOffAt !== null && plan.oldOffAt >= drainEnd && plan.oldOffAt < safeOff)
+    out.push({
+      id: 'short-margin',
+      level: 'risk',
+      title: 'The old server goes inside the margin',
+      detail: `It is planned to stop at ${at(plan.oldOffAt)}, after the last cached old answer expires at ${at(drainEnd)} but before the margin of ${fmt(plan.margin)} is over. Resolvers that serve stale answers when they cannot refresh may still send people to it.`,
+      fix: `Keep it running until ${at(safeOff)}.`,
+      line: plan.line(['old_off_at']),
+    })
+  if (plan.oldOffAt !== null && plan.oldOffAt < drainEnd)
     out.push({
       id: 'off-early',
       level: 'stale',

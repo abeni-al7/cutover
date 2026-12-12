@@ -68,6 +68,13 @@ describe('the timeline', () => {
     expect(r.steps.find((s) => s.kind === 'off')!.earliest).toBe(Date.parse('2026-12-15T09:05:00Z') + H)
   })
 
+  it('treats a stop inside the margin as a risk, not dead air', () => {
+    const r = analyze(ex('planned').replace('old_off_at: 2026-12-15T10:30:00Z', 'old_off_at: 2026-12-15T09:30:00Z'))
+    expect(r.verdict).toBe('risky')
+    expect(r.findings.map((f) => f.id)).toContain('short-margin')
+    expect(r.findings.map((f) => f.id)).not.toContain('off-early')
+  })
+
   it('names records that point at the changed name', () => {
     const notes = analyze(ex('planned')).findings.map((f) => f.title)
     expect(notes).toEqual(['www CNAME points at api and moves with it', 'status CNAME points at api and moves with it'])

@@ -43,7 +43,7 @@ export interface Chart {
   switchAt: number
   ticks: number[]
   rails: Rail[]
-  marks: { kind: 'deadline' | 'lower' | 'switch' | 'drain' | 'off'; at: number; late?: boolean; label: string }[]
+  marks: { kind: 'deadline' | 'lower' | 'switch' | 'drain' | 'off'; at: number; late?: boolean; short?: boolean; label: string }[]
 }
 
 export function chart(r: Report): Chart {
@@ -85,7 +85,8 @@ export function chart(r: Report): Chart {
   }
   marks.push({ kind: 'switch', at: s, label: 'Switch' })
   if (drainEnd > s) marks.push({ kind: 'drain', at: drainEnd, label: 'Last old answer' })
-  marks.push({ kind: 'off', at: off, late: off < safeOff, label: 'Old server off' })
+  // Red only when the old server goes before the last cached answer; inside the margin is a milder, ink warning.
+  marks.push({ kind: 'off', at: off, late: off < drainEnd, short: off >= drainEnd && off < safeOff, label: 'Old server off' })
   return { start, end, switchAt: s, ticks, rails, marks }
 }
 
